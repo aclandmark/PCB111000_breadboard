@@ -5,22 +5,23 @@ A single IC is used to drive the display and also host user programs.
 Code complexity is therefore greater but construction simpler.
 
 User code is loaded using a copy of the PCB111000 bootloader.
-Connection to a PC is enabled by using a CP2102 USB bridge.
 
-Three versions are presented.  
-PCB111000_breadboard uses an Atmega 328
+Two versions of PCB111000_breadboard are presented.  
 
-PCB111000_breadboard_V2 uses an Atmega 168
+PCB111000_breadboard uses an Arduino Nano to provide the Atmega 328/PB and also the PC connection
 
-The third version uses an Arduino Nano to provide the Atmega 328 + Arduino bootloader and also the PC conneection
+PCB111000_breadboard_V2 uses an Atmega 168 and CP2102 USB bridge to achieve connection to a PC.
 
-Design and setup details are given under PCB111000_breadboard_V2
+The Atmega328PB is an enhanced version of the Atmega328.  It appears that these enhancements
+were achieved at the cost of certain compromises to the bootloader hardware.
 
+Three versions of the PCB111000 bootloader haver therefore evolved.
+A version for the Atmega 168, part of which has to sit at the bottom of the application section of the flash
 
-All the Atmega devices are designed to operate as specified when loaded onto a pcb with a good ground plane.
-Full performance cannot be expected from assembly on plug in breedboard.
-In particular it was found that a watch crystal connected to the crystal port of an Atmega 328 failed to give good time keeping.
-Fortunately this issue was resolved by using an Atmega 168 in place of the 328.
+A version for the Atmega 328 / P that fits entirely in the bootloader partition of the flask
 
+A version for the Atmega 328PB that may also be OK with the Atmega328 / P  
 
+The reason for developing PCB111000_breadboard_V2 is that it can be clocked from its internal 8MHz RC oscillator.
+This leaves the crystral port free for a watch crystal
 
