@@ -18,9 +18,7 @@ void Char_to_PC_Local(char);
 
 
 /*****************************************************************************/
-#define SW_reset                     {eeprom_write_byte((uint8_t*)(0x3EF),0);wdt_enable(WDTO_30MS);while(1);}
-#define SW_reset_detected           !(eeprom_read_byte((uint8_t*)(0x3EF)))
-#define clear_reset_eeprom           eeprom_write_byte((uint8_t*)(0x3EF),0xFF);
+
 
 
 
@@ -28,7 +26,6 @@ void Char_to_PC_Local(char);
 #define setup_HW \
 CLKPR = (1 << CLKPCE);                        /*Reduce 16MHz crystal clock to 8MHz*/\
 CLKPR = (1 << CLKPS0);\
-setup_watchdog;\
 ADMUX |= (1 << REFS0);\
 Set_display_drivers;\
 Clear_segments;\
@@ -40,18 +37,9 @@ Timer_T0_10mS_delay_x_m(5);
 
 
 /*****************************************************************************/
-#define setup_watchdog \
-if (SW_reset_detected){watch_dog_reset = 1;clear_reset_eeprom;}\
-wdr();\
-MCUSR &= ~(1<<WDRF);                          /*Line not needed WD flag already reset by bootloader */\
-WDTCSR |= (1 <<WDCE) | (1<< WDE);\
-WDTCSR = 0;
+
 
 #define wdr()  __asm__ __volatile__("wdr")
-
-#define SW_reset                     {eeprom_write_byte((uint8_t*)(0x3EF),0);wdt_enable(WDTO_30MS);while(1);}
-#define SW_reset_detected           !(eeprom_read_byte((uint8_t*)(0x3EF)))
-#define clear_reset_eeprom           eeprom_write_byte((uint8_t*)(0x3EF),0xFF);
 
 
 
