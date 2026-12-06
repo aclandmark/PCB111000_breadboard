@@ -67,16 +67,19 @@ cli();
 sendString (Version);
 newline();
 
-Read_write_mem('I', EE_size - 4, \
+Read_write_mem('I', EE_size - 6, \
 (Atmel_config(signature_bit_2_h, signature_bit_2_l)));                  //Define target type on target device
-Read_write_mem('I', EE_size - 5, \
+Read_write_mem('I', EE_size - 7, \
 (Atmel_config(signature_bit_3_h, signature_bit_3_l)));       
 
-Read_write_mem('I', 0x3F4, 0xF3);                                          //Initialise EEP locations for PRN use
-Read_write_mem('I', 0x3FC, 0xF3);                                          //Initialise EEP locations for PRN use
-Timer_T0_10mS_delay_x_m(1);
-Read_write_mem('I', 0x3EF, 0xFF);
+Read_write_mem('I', EE_size - 8, Fuse_Ex);
+Read_write_mem('I', EE_size - 9, Fuse_H);
+Read_write_mem('I', EE_size - 0xA, Fuse_L);
+Read_write_mem('I', EE_size - 0xB, Lock);
 
+Read_write_mem('I', EE_size - 4, 0xF3);                               //Initialise EEP locations for PRN use
+Timer_T0_10mS_delay_x_m(1);
+Read_write_mem('I', EE_size - 0xC, 0xFF);                             //Reset monitor
 
 
 sendString("Set BR to 57600 then press AK\r\n");
