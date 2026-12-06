@@ -17,18 +17,18 @@ void Char_to_PC_Local(char);
 
 
 #define setup_HW \
+CLKPR = (1 << CLKPCE);\
+CLKPR = (1 << CLKPS0);\
 setup_watchdog;\
 ADMUX |= (1 << REFS0);\
-OSC_CAL;\
+set_IO_WPU;\
 Set_display_drivers;\
 Clear_segments;\
 Clear_digits;\
-set_up_switched_inputs;\
 setup_PC_comms_B(0,16);\
-Timer_T0_10mS_delay_x_m(5);
-
-//Check_for_r_prompt();\
-//Check_for_POR;
+Timer_T0_10mS_delay_x_m(5);\
+Check_for_r_prompt();\
+Check_for_POR;
 
 
 
@@ -77,11 +77,15 @@ watch_dog_reset = 0;
 
 
 /***********************************************************************************************/
-#define Set_display_drivers \
+/*#define Set_display_drivers \
 DDRB = (1 << DDB0) | (1 << DDB1) | (1 << DDB2) | (1 << DDB3) | (1 << DDB4) | (1 << DDB5);\
 DDRC = (1 << DDC0) | (1 << DDC1) | (1 << DDC2) | (1 << DDC3);\
 DDRD = (1 << DDD2) |(1 << DDD3) |(1 << DDD4) | (1 << DDD5) | (1 << DDD6) | (1 << DDD7);
-
+*/
+#define Set_display_drivers \
+DDRB = (1 << DDB0) | (1 << DDB1) | (1 << DDB2) | (1 << DDB5);\
+DDRC = (1 << DDC0) | (1 << DDC1) | (1 << DDC2) | (1 << DDC3) |(1 << DDC4) | (1 << DDC5) ;\
+DDRD = (1 << DDD2) |(1 << DDD3) |(1 << DDD4) | (1 << DDD5) | (1 << DDD6) | (1 << DDD7);
 
 
 /***********************************************************************************************/
@@ -115,7 +119,7 @@ MCUCR &= (~(1 << PUD));\
 DDRB = 0;\
 DDRC = 0;\
 DDRD = 0;\
-PORTB = 0xFF;\
+PORTB = 0x3F;\
 PORTC = 0xFF;\
 PORTD = 0xFF;
 
