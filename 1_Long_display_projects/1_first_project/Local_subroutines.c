@@ -79,7 +79,8 @@ for(int p = 0; p <= 7; p++){
 
 Clear_segments;
 Clear_digits;
-  
+_delay_us(110);  
+
 switch (p){
 case 0: digit_4_RH_on; break;
 case 1: digit_3_RH_on; break;
@@ -99,9 +100,10 @@ for(int m = 0; m <=7; m++){
   case 4: e_on; break;
   case 5: f_on; break;
   case 6: g_on; break;}}
-}_delay_us(120);}}  
+} _delay_us(2);
+}
 Clear_segments;
-Clear_digits;}
+Clear_digits;}}
 
 
 
