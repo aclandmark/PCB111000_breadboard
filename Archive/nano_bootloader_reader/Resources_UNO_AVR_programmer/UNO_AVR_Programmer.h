@@ -96,9 +96,12 @@ LEDs_off;\
 Timer_T0_sub(T0_delay_5ms);\
 Define_programmining_pins;\
 Reset_L;\
-Config_Xtal_port;\
+\
 USART_init(0,25);\
 text_start = 0x6;
+
+
+//Config_Xtal_port;
 
 
 
@@ -259,7 +262,7 @@ MCUCR &= (~(1 << PUD));\
 DDRB = 0;\
 DDRC = 0;\
 DDRD = 0;\
-PORTB = 0xFF;\
+PORTB = 0x3F;\
 PORTC = 0xFF;\
 PORTD = 0xFF;\
 
