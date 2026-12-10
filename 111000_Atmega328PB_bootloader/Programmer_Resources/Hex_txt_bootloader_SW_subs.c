@@ -131,8 +131,8 @@ copy_cmd_to_page_buffer();
 write_address++;
 HW_address++;
 space_on_page--;
+prog_counter++;
 if (write_address == PageSZ){	sendChar('*');										//If page_buffrer is now full:
-
 write_page_SUB(page_address);										//Burn contents of page buffer to flash
 erase_page_SUB(page_address + PageSZ);
 
