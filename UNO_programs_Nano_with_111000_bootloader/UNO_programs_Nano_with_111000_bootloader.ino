@@ -3,7 +3,7 @@
 
 
 #include "UNO_AVR_programmer.h"
-#define Version "UNO_programmes_328/PB\r\n" 
+#define Version "UNO_programmes_328/PB running on a Nano pcb\r\n" 
 
 int main (void){ 
 
@@ -21,13 +21,12 @@ Atmel_powerup_and_target_detect;                                      //Leave ta
 
 
 sendString(" detected.");
-if(sig_byte_2 == 0x95)sendString(" Device clocked using 16MHz resonator");
-if(sig_byte_2 == 0x94)sendString(" Device clocked using 8MHz internal RC clock");
-
+//if(sig_byte_2 == 0x95)sendString(" Device clocked using 16MHz resonator");
+//if(sig_byte_2 == 0x94)sendString(" Device clocked using 8MHz internal RC clock");
 
 sendString("\r\n\r\nTo program flash:  press -P- for bootloader or \
 -p-  for other routines,\r\n\
-Press -r- to run target program or -Q- to read flash\r\n");
+Press -r- to run target program or -Q- to read flash or -d- to delete EEPROM\r\n");
 
 while(1){
 op_code = waitforkeypress();
@@ -45,11 +44,11 @@ sendString("\r\nReset EEPROM! D or AOK to escape");                   //but leav
 newline();
 if(waitforkeypress() == 'D'){
 sendString("5 sec wait");
-for (int m = 0; m < EE_top; m++)  
+for (int m = 0; m <= EE_top; m++)  
 {Read_write_mem('I', m, 0xFF);}                                       //Write 0xFF to all EEPROM loactions bar the top 3
-sendString(" Done. \r\nPress D to delete cal bytes or AOK\r\n");
+sendString(" Done. \r\nPress D to delete system bytes or AOK\r\n");
 if(waitforkeypress() == 'D')
-{for (int m = EE_top; m < EE_top + 3; m++)Read_write_mem('I', m, 0xFF);}
+{for (int m = EE_top+1; m < EE_size; m++)Read_write_mem('I', m, 0xFF);}
 }
 SW_reset;break;
 
@@ -67,26 +66,35 @@ cli();
 sendString (Version);
 newline();
 
-Read_write_mem('I', EE_size - 6, \
-(Atmel_config(signature_bit_2_h, signature_bit_2_l)));                  //Define target type on target device
-Read_write_mem('I', EE_size - 7, \
-(Atmel_config(signature_bit_3_h, signature_bit_3_l)));       
-
-Read_write_mem('I', EE_size - 8, Fuse_Ex);
-Read_write_mem('I', EE_size - 9, Fuse_H);
-Read_write_mem('I', EE_size - 0xA, Fuse_L);
-Read_write_mem('I', EE_size - 0xB, Lock);
-
-Read_write_mem('I', EE_size - 4, 0xF3);                               //Initialise EEP locations for PRN use
+Read_write_mem('I', EE_size - 4, 0xF3);         //PRN                      //Initialise EEP locations for PRN use
 Timer_T0_10mS_delay_x_m(1);
-Read_write_mem('I', EE_size - 0xC, 0xFF);                             //Reset monitor
 
+Read_write_mem('I', EE_size - 5, 0x3F);         //PRN                      //Initialise EEP locations for PRN use
+Timer_T0_10mS_delay_x_m(1);
 
-sendString("Set BR to 57600 then press AK\r\n");
+Read_write_mem('I', EE_size - 6, 0xFF);       //Reset monitor
+Timer_T0_10mS_delay_x_m(1);
+
+Read_write_mem('I', EE_size - 7, sig_byte_2);     //Sig_byte_2 0x3FA
+Timer_T0_10mS_delay_x_m(1);
+
+Read_write_mem('I', EE_size - 8, sig_byte_3);   //Sig_byte_3 0x3F9
+Timer_T0_10mS_delay_x_m(1);       
+
+Read_write_mem('I', EE_size - 9, Fuse_Ex);      //Fuse_Ex 0x3F8
+Timer_T0_10mS_delay_x_m(1);
+Read_write_mem('I', EE_size - 0xA, Fuse_H);       //Fuse_H 0x3F7
+Timer_T0_10mS_delay_x_m(1);
+Read_write_mem('I', EE_size - 0xB, Fuse_L);     //Fuse_L 0x3F6
+Timer_T0_10mS_delay_x_m(1);
+Read_write_mem('I', EE_size - 0xC, Lock);       //Lock   0x3F5
+Timer_T0_10mS_delay_x_m(1);
+
+sendString("\r\nSet BR to 57600 then press AK\r\n");
 USART_init(0,16);
 waitforkeypress();
 {Exit_programming_mode; }                                               //Wait for UNO reset
-
+Timer_T0_10mS_delay_x_m(1);
 return 1;}
 
 
