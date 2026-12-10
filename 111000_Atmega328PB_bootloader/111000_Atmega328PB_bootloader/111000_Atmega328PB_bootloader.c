@@ -19,14 +19,14 @@ int main (void){									//Loaded at address 0x7000, the start of the boot loade
 		User_response = receiveChar();
 		switch(User_response){
 			case 'p': break;
-			case 'r': eeprom_write_byte((uint8_t*)0x3EF,0b11111011);
+			case 'r': eeprom_write_byte((uint8_t*)0x3FA,0b11111011);
 			asm("jmp 0x0000");break;
 		default: sendString("?\r\n");continue; break;}
 	if(User_response =='p')break;}
 	
 	sendString("\r\nSend_Atmega 328 Hex file\r\n");
 
-	eeprom_write_byte((uint8_t*)0x3EF,0b11111101);
+	eeprom_write_byte((uint8_t*)0x3FA,0b11111101);
 	MCUSR = 0;
 
 	MCUCR = (1<<IVCE);  								//Select the interrupt vector table starting at start of boot section
@@ -36,6 +36,8 @@ int main (void){									//Loaded at address 0x7000, the start of the boot loade
 	record_length_old=0;
 	Flash_flag = 0;  HW_address = 0;
 	w_pointer = 0; r_pointer = 0; short_record=0;
+	prog_counter = 0;
+
 
 	UCSR0B |= (1<<RXCIE0); sei();										//Receive interrupts now active
 	erase_page_SUB(0);
@@ -136,12 +138,16 @@ ISR(USART0_RX_vect){
 		
 		mode = waitforkeypress() - '0';
 		if (mode)
-		{	prog_counter = FlashSZ;
+		{	//prog_counter = FlashSZ;
 			Verify_Flash(mode - 1);
 			
 			sendString("Hex_file_size:	0x");								//Confirm file sizes are all identical
 			Hex_to_PC(read_ops*2 - 2);
-
+			sendString("\r\nFuses: Ex, H, L, Lock\t");
+			Hex_to_PC((eeprom_read_byte((uint8_t*)0x3F7))); sendChar('\t');
+			Hex_to_PC((eeprom_read_byte((uint8_t*)0x3F6))); sendChar('\t');
+			Hex_to_PC((eeprom_read_byte((uint8_t*)0x3F5))); sendChar('\t');
+			Hex_to_PC((eeprom_read_byte((uint8_t*)0x3F4)));
 
 			//Fuse bytes do not read out correctly
 			/*
@@ -204,7 +210,8 @@ ISR(USART0_RX_vect){
 				if ( (!(print_mode)) && (!(line_counter%8)))sendString("\r\n");
 				
 				line_no++;
-			if ((phys_address >= FlashSZ) || (Hex_cmd == 0xFFFF))break;}
+			//if ((phys_address >= FlashSZ) || (Hex_cmd == 0xFFFF))break;
+			}
 		newline(); }
 		
 		
