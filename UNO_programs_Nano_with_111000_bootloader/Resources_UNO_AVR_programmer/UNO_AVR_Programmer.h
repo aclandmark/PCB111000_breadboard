@@ -74,7 +74,7 @@ char User_response;
 
 unsigned int Last_Hex_Page;									//Last page used by hex (not used in this version)
 
-int sig_byte_2, sig_byte_3;
+unsigned char sig_byte_2, sig_byte_3;
 signed int PageSZ;												//Size of a page of flash in 16 bit words
 signed int PAmask;												//Used to obtain the flash page address from the hex address
 unsigned int FlashSZ;											//Amount of flash memory in 16 bit words supplied on target device
@@ -96,10 +96,10 @@ LEDs_off;\
 Timer_T0_sub(T0_delay_5ms);\
 Define_programmining_pins;\
 Reset_L;\
-Config_Xtal_port;\
+\
 USART_init(0,25);
 
-
+//Config_Xtal_port; and Xtal port
 
 /************************************************************************************************************************************/
 #define wdr()  __asm__ __volatile__("wdr")
@@ -255,8 +255,7 @@ if(sig_byte_2 == 0x95){\
 	Lock = 0xEF;\
 	boot_address = 0x1800;\
 	}\
-	EE_top = EE_size - 3;
-
+	EE_top = EE_size - 0x0D;
 
 
 /************************************************************************************************************************************/
@@ -275,7 +274,7 @@ MCUCR &= (~(1 << PUD));\
 DDRB = 0;\
 DDRC = 0;\
 DDRD = 0;\
-PORTB = 0xFF;\
+PORTB = 0x3F;\
 PORTC = 0xFF;\
 PORTD = 0xFF;\
 
