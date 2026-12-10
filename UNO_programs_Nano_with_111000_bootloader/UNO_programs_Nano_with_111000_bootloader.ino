@@ -21,8 +21,8 @@ Atmel_powerup_and_target_detect;                                      //Leave ta
 
 
 sendString(" detected.");
-//if(sig_byte_2 == 0x95)sendString(" Device clocked using 16MHz resonator");
-//if(sig_byte_2 == 0x94)sendString(" Device clocked using 8MHz internal RC clock");
+if(sig_byte_2 == 0x95)sendString(" Device clocked using 16MHz resonator");
+if(sig_byte_2 == 0x94)sendString(" Device clocked using 8MHz internal RC clock");
 
 sendString("\r\n\r\nTo program flash:  press -P- for bootloader or \
 -p-  for other routines,\r\n\
