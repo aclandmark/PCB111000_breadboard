@@ -5,6 +5,20 @@
 
 #include "display_header.h"
 
+#define min_intensity
+
+#ifdef min_intensity 
+#define Mux_delay_1           _delay_us(75);
+#define Mux_delay_2           _delay_us(750);
+#define pattern_delay_1       _delay_us(2);
+#define pattern_delay_2       _delay_us(118);
+#else     
+#define Mux_delay_1          _delay_us(750);
+#define Mux_delay_2
+#define pattern_delay_1      _delay_us(120);
+#define pattern_delay_2
+#endif
+
 void display_pattern(char *, int);
 void backup_the_display(char, char);
 unsigned int PRN_16bit_GEN(unsigned int, unsigned char*);
@@ -65,9 +79,10 @@ case 14: if(Port_1 & (1 << m)){digit_1_LH_on; b_on;}
         if(Port_2 & (1 << m)){digit_1_LH_on; c_on;}break;
 case 15: if(Port_1 & (1 << m)){digit_1_LH_on; f_on;}
         if(Port_2 & (1 << m)){digit_1_LH_on; e_on;}break;
-}_delay_us(750);
+}Mux_delay_1;
 Clear_segments;
-Clear_digits;}}}
+Clear_digits;
+Mux_delay_2;}}}
 
 
 
@@ -77,10 +92,11 @@ void display_pattern(char * seg_store, int duration){
 for (int q = 0; q <= duration; q++){
 for(int p = 0; p <= 7; p++){
 
+pattern_delay_1;
 Clear_segments;
 Clear_digits;
-_delay_us(110);  
-
+pattern_delay_2;
+  
 switch (p){
 case 0: digit_4_RH_on; break;
 case 1: digit_3_RH_on; break;
@@ -99,16 +115,14 @@ for(int m = 0; m <=7; m++){
   case 3: d_on; break;
   case 4: e_on; break;
   case 5: f_on; break;
-  case 6: g_on; break;}}
-} _delay_us(2);
-}
+  case 6: g_on; break;}}}
+}}
 Clear_segments;
-Clear_digits;}}
-
+Clear_digits;}
 
 
 /**************************************************************************************************/
-unsigned long random_display (char direction, char seg_counter, unsigned long PRN, char duration, char * segs)
+unsigned long random_display (char direction, char seg_counter, unsigned long PRN, int duration, char * segs)
 {char letter;
 char prompt;
 
