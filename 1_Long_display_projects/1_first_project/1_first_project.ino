@@ -3,17 +3,25 @@
 //A few simple projects generating patterns on the display 
 //some of them regular and repeating and some of them random.
 
-
+//See Local_subroutines.c fotr display intensity control
 
 #include "First_project_header.h"
 #include "Local_subroutines.c"
 #include "display_header.h"
 
 
+int main (void)                             //Example_1
+{unsigned int Port_1, Port_2;
 
+setup_HW;
 
-
-
+  Port_1 = 1;
+  Port_2 = 1;
+for(int m = 0; m < 16; m++){
+display_binary (Port_1, Port_2, 5); 
+Port_1 = Port_1 << 1;
+Port_2 = Port_2 << 1; 
+  }SW_reset;}
 
 
 /*********************************************************  
@@ -132,7 +140,7 @@ if (counter == 20){direction ^= 1; counter = 0;}
 int main (void)                           //Example 13  Random display
   {int T1_period = 15;
   char direction;
-  char duration = 50;
+  int duration = 50;
   char seg_counter;
   char segments[8];
   
@@ -146,7 +154,8 @@ int main (void)                           //Example 13  Random display
      direction ^= 1;
    seg_counter=0;
  PRN = random_display
- (direction, seg_counter, PRN, duration, segments);}}
+ (direction, seg_counter, PRN, duration, segments);
+ display_pattern(segments,250);}}
 
    
  
@@ -194,38 +203,6 @@ if (!(Inc)) Port_1 += 1;}}
 
 
 
-*******************************************************************************************
-int main (void)                             //Example_16
-{setup_HW;
-waitforkeypress_B();
-
-String_to_PC_B("PRN_H\t\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3FC)));newline_B();
-
-String_to_PC_B("PRN_L\t\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3FB)));newline_B();
-
-String_to_PC_B("Reset monitor\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3FA)));newline_B();
-
-String_to_PC_B("Signature byte 2\t");
-Hex_and_Int_to_PC_B(16,(eeprom_read_byte((uint8_t*)0x3F9))); newline_B();
-String_to_PC_B("Signature byte 3\t");
-Hex_and_Int_to_PC_B(16,(eeprom_read_byte((uint8_t*)0x3F8)));newline_B();
-
-String_to_PC_B("Fuse_Ex\t\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3F7)));newline_B();
-
-String_to_PC_B("Fuse_H 3\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3F6)));newline_B();
-
-String_to_PC_B("Fuse_L 3\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3F5)));newline_B();
-
-String_to_PC_B("Lock\t\t\t");
-Hex_and_Int_to_PC_B(16,(unsigned int)(eeprom_read_byte((uint8_t*)0x3F4)));newline_B();
-
-while(1);}
 
 
 
