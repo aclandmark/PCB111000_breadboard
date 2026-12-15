@@ -162,7 +162,7 @@ int main (void)                           //Example 13  Random display
 
   
  ************************************************************
-int main (void){                        //Example 15  numerical sequences
+int main (void){                        //Example 15  numerical sequences  MODIFY!
 unsigned int Port_1, Port_2;
   char digits[12];
    char Inc = 0; 
