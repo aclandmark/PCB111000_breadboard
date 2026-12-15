@@ -10,18 +10,7 @@
 #include "display_header.h"
 
 
-int main (void)                             //Example_1
-{unsigned int Port_1, Port_2;
 
-setup_HW;
-
-  Port_1 = 1;
-  Port_2 = 1;
-for(int m = 0; m < 16; m++){
-display_binary (Port_1, Port_2, 5); 
-Port_1 = Port_1 << 1;
-Port_2 = Port_2 << 1; 
-  }SW_reset;}
 
 
 /*********************************************************  
