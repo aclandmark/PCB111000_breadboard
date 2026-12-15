@@ -5,7 +5,7 @@
 
 #include "display_header.h"
 
-#define min_intensity
+//#define min_intensity
 
 #ifdef min_intensity 
 #define Mux_delay_1           _delay_us(75);
