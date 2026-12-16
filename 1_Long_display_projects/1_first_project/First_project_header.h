@@ -109,6 +109,9 @@ PORTC |= ((1 << PC5) | (1 << PC4));
 
 
 /*******************CHECK THESE****************************************************************************/
+
+Use D11 and D12   PB3 and PB4
+
 #define switch_1_down ((PINC & 0x20)^0x20)
 #define switch_1_up   (PINC & 0x20)
 #define switch_2_down ((PINC & 0x10)^0x10)
