@@ -101,6 +101,7 @@ digit_1_LH_off;digit_2_LH_off;digit_3_LH_off;digit_4_LH_off;
 #define switch_2_down ((PINB & 0x10)^0x10)
 #define switch_2_up   (PINB & 0x10)
 
+//Switch_2 is D12 PB4     Switch_1 is D11 PB3
 
 
 /***********************************************************************************************/
