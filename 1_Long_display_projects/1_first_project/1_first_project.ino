@@ -12,7 +12,6 @@
 
 
 
-
 /*********************************************************  
 int main (void)                             //Example_1
 {unsigned int Port_1, Port_2;
@@ -162,7 +161,7 @@ int main (void)                           //Example 13  Random display
 
   
  ************************************************************
-int main (void){                        //Example 15  numerical sequences  MODIFY!
+int main (void){                        //Example 15  numerical sequences
 unsigned int Port_1, Port_2;
   char digits[12];
    char Inc = 0; 
@@ -173,8 +172,8 @@ unsigned int Port_1, Port_2;
   Port_2 = 0;
 
 Check_for_POR;
-if(r_prompt)
-{r_prompt = 0;
+if(power_on_reset)
+{clear_resets;
 duration = 3;}
   else
    {String_to_PC_B("Enter speed 1 - 9");
@@ -184,12 +183,14 @@ Port_1 = 1;
 while(1){
 Port_2 = 0x8000 - Port_1;
 display_binary(Port_1, Port_2, duration);
+
+while(switch_2_down)display_binary(Port_1, Port_2, duration);
+
 if(char_present){if (!(Inc))Inc = 1;
 else Inc = 0;
 if (Char_from_PC_B() == 'x'){SW_reset;}}
 
 if (!(Inc)) Port_1 += 1;}}
-
 
 
 
