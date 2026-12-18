@@ -22,9 +22,10 @@ char letter = 0, digit_num;
 char seg_counter = 0;
 setup_HW;
 
-if((just_programmed) || (r_prompt))
+if(!(watch_dog_reset))
 {clear_resets;
 String_to_PC_B(message_1);}
+
 else String_to_PC_B(message_2);
 
 digit_num=1;
