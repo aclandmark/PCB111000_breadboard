@@ -31,7 +31,7 @@ char digits_post_dp;
 setup_HW;               
 
 
-if ((just_programmed) || (r_prompt))
+if (!(watch_dog_reset))
 {clear_resets;
 String_to_PC_B("\r\nEnter real number?");
 String_to_PC_B ("\r\nAK to display root\r\n");}
