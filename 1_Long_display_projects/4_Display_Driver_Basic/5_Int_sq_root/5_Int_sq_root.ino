@@ -26,7 +26,7 @@ char digits_pre_dp;
 
 setup_HW;               
 
-if ((just_programmed) || (r_prompt))
+if (!(watch_dog_reset))
 {clear_resets;
 String_to_PC_B("\r\nEnter integer? then AK to display root.\r\n");}
 
