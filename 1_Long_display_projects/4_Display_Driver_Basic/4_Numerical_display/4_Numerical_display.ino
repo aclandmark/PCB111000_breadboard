@@ -29,7 +29,7 @@ setup_HW;
 
 for(int n = 0; n <= 8; n++)num_string[n] = 0;
 
-if ((just_programmed) || (r_prompt))
+if (!(watch_dog_reset))
 {clear_resets;
 String_to_PC_B("\r\nSend integer? AK to repeat.");}
 
@@ -38,9 +38,14 @@ else
 String_to_PC_B("\r\nAgain");
 num = Display_Int_from_PC_B(num_string);
 invert_num_string(num_string);
-ltoa(num/2, num_string, 10);
+
+for(int m = 0; m <= 9; m++){
+ltoa(num = num/2, num_string, 10);
 invert_num_string(num_string);
 Display_Int(num_string);
+waitforkeypress_B();}
+
+
 SW_reset;}
 
 
