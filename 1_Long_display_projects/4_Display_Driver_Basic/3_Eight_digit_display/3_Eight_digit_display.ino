@@ -4,10 +4,7 @@
 #include "display_header.h"
 
 
-#define min_intensity 1
-
-
-
+//#define min_intensity 1
 
 #ifdef min_intensity 
 int led_off_time = 900;
