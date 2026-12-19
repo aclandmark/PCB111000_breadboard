@@ -5,7 +5,7 @@
 #include "square_root_subroutines.c"
 #include "dp_processor.h"
 
-#define min_intensity 1
+//#define min_intensity 1
 
 
 #ifdef min_intensity 
