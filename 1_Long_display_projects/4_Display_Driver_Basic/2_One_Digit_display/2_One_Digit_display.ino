@@ -6,6 +6,19 @@
 
 //Send file num_string or send string from Br@y with delay set to 1
 
+//#define min_intensity
+
+
+#ifdef min_intensity 
+#define led_on_time    _delay_us(50);
+#define led_off_time   _delay_ms(1);
+#else
+#define led_off_time  
+#define led_on_time     _delay_ms(1);
+#endif
+
+
+
 
 
 #include "One_Digit_display_header.h"
@@ -49,13 +62,14 @@ String_to_PC_B("\r\nSend digits?");
 
 dig_counter = 0;
 
+while(!(isCharavailable_B(1)))wdr();
+
 do{ 
 
-while(!(isCharavailable_B(1)))wdr(); 
+ 
 digit = Char_from_PC_B();                   //user enters digit (0 to 9) at the PC keyboard
 Clear_digits;
 Clear_segments;
-
 
 switch (dig_counter){
   case 7: digit_1_LH_on; break;
@@ -81,15 +95,16 @@ case '6': string_ptr = six; break;
 case '7': string_ptr = seven; break;
 case '8': string_ptr = eight; break;
 case '9': string_ptr = nine; break;
-default: continue; break;}                        //Illegal key press: Go immediately to the start of the 
-                                                  //do loop. 
-
-                                                  //Send the address of the required string to 
-                                                  //subroutine "display_num_string();"
-display_single_digit_B(string_ptr);
+default:                                         //Illegal key press: 
+while(!(isCharavailable_B(1)));                   //Get new char and
+continue; break;}                                 //Go to the start of the do loop                               
 
 dig_counter += 1;
 dig_counter %= 8;
+
+
+while(!(isCharavailable_B(1)))                  //Continuously display digit untill next keypress
+{wdr();display_single_digit_B(string_ptr);}
 
 } while (1);}
 
@@ -110,12 +125,15 @@ case 'd':  d_on;    break;
 case 'e':  e_on;    break;
 case 'f':  f_on;    break;
 case 'g':  g_on;    break;
-                                                                    //update display one segment at a time
-case 0:  break;                                                     //zero indicates the end of the string
-default: break;}
-if(!(letter))break;
-char_ptr++;}                                                         //incrementing "char_ptr" steps through the string
-}
+case 0:  break;}                                                     //zero indicates the end of the string
+
+if(!(letter))break;                                                     //incrementing "char_ptr" steps through the string
+
+char_ptr++;}
+
+led_on_time;
+Clear_segments;
+led_off_time;}
 
 
 
