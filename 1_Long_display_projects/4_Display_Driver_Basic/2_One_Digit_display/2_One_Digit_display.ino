@@ -6,7 +6,7 @@
 
 //Send file num_string or send string from Br@y with delay set to 1
 
-//#define min_intensity
+#define min_intensity
 
 
 #ifdef min_intensity 
