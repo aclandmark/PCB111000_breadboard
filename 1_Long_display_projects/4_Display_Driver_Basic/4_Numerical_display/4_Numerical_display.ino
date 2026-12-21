@@ -15,7 +15,7 @@ int led_off_time = 50;
 int led_on_time = 1150;
 #endif
 
-
+#define Disp_L  8
 
 int main (void){
           
@@ -91,9 +91,9 @@ _delay_us(led_off_time);
 display_single_digit(string_ptr, digit_num, dp);
 digit_num++;
 _delay_us(led_on_time);
-}  while (digit_num < 8); 										//Change 8 to 4 for short display 
+}  while (digit_num < Disp_L); 										 
 
-for (int m = digit_num; m < 8; m++)_delay_us(1200);				//Change 8 to 4 for short display 
+for (int m = digit_num; m < Disp_L; m++)_delay_us(1200);
 
 if (UCSR0A & (1 << RXC0))break;}}
 
@@ -138,7 +138,7 @@ if ((keypress = wait_for_return_key_B())  =='\r')break;
 if (digits[7]) break;
 
 if (decimal_digit_B (keypress))                                           //012345678or9  :Builds up the number one keypress at a time
-{for(int n = 7; n>=1; n--)												 //Change 7 to 3 for shgort display
+{for(int n = Disp_L - 1; n>=1; n--)
 digits[n] = digits[n-1];                                                //Shifts display left for each keypress
 digits[0] = keypress;}Display_Int(digits);
 
