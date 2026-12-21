@@ -16,6 +16,8 @@ int led_on_time = 1150;
 
 #define test_delay _delay_ms(1);
 
+#define Disp_L  8
+
 int max_delay = 20;
 
 
@@ -45,7 +47,7 @@ const char* string_ptr = 0;
   
 while(1){
 
-for (digit_num = 1; digit_num <= 8; digit_num++){					//Change to 4 for short display
+for (digit_num = 1; digit_num <= Disp_L; digit_num++){
   Clear_digits;
   Clear_segments;
 digit = num_string[digit_num-1];
