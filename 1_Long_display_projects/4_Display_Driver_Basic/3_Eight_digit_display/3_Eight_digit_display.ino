@@ -45,7 +45,7 @@ const char* string_ptr = 0;
   
 while(1){
 
-for (digit_num = 1; digit_num <= 8; digit_num++){
+for (digit_num = 1; digit_num <= 8; digit_num++){					//Change to 4 for short display
   Clear_digits;
   Clear_segments;
 digit = num_string[digit_num-1];
