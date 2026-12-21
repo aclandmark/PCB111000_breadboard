@@ -17,7 +17,7 @@
 #define led_on_time     _delay_ms(1);
 #endif
 
-
+#define Disp_L  8
 
 
 
@@ -100,7 +100,7 @@ while(!(isCharavailable_B(1)));                   //Get new char and
 continue; break;}                                 //Go to the start of the do loop                               
 
 dig_counter += 1;
-dig_counter %= 8;								//Change to 4 for short display
+dig_counter %= Disp_L;
 
 
 while(!(isCharavailable_B(1)))                  //Continuously display digit untill next keypress
