@@ -100,7 +100,7 @@ while(!(isCharavailable_B(1)));                   //Get new char and
 continue; break;}                                 //Go to the start of the do loop                               
 
 dig_counter += 1;
-dig_counter %= 8;
+dig_counter %= 8;								//Change to 4 for short display
 
 
 while(!(isCharavailable_B(1)))                  //Continuously display digit untill next keypress
