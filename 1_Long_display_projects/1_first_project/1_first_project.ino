@@ -13,7 +13,7 @@
 #include "display_header.h"
 
 
- 
+
 
   
 
@@ -50,7 +50,7 @@ for (int m = 2*(Disp_L-1); m; m--)
 
 
 ************************************************************
-int main (void)                             //Example 5
+int main (void)                             //Example 5 Long Display
   { unsigned int PORT_1, PORT_2;
   setup_HW;
   while (1)
@@ -65,7 +65,7 @@ int main (void)                             //Example 5
 
 
 ************************************************************
- int main (void)                            //Example 6 
+ int main (void)                            //Example 6 Long Display
   { unsigned long PORT_1, PORT_2;
   setup_HW;
   while (1)
@@ -130,7 +130,7 @@ if (counter == 20){direction ^= 1; counter = 0;}
   
  
 ************************************************************
-int main (void)                           //Example 13  Random display
+int main (void)                      //Example 13  Random display  Long Display
   {int T1_period = 15;
   char direction;
   int duration = 50;
