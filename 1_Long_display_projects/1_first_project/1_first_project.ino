@@ -5,6 +5,9 @@
 
 //See Local_subroutines.c fotr display intensity control
 
+#define  Disp_L   8         //Also must be defined in Local_subroutines.c
+
+
 #include "First_project_header.h"
 #include "Local_subroutines.c"
 #include "display_header.h"
@@ -22,7 +25,7 @@ setup_HW;
 
   Port_1 = 1;
   Port_2 = 1;
-for(int m = 0; m < 16; m++){
+for(int m = 0; m < Disp_L*2; m++){
 display_binary (Port_1, Port_2, 5); 
 Port_1 = Port_1 << 1;
 Port_2 = Port_2 << 1; 
@@ -37,9 +40,9 @@ int main (void)                           //Example 3
   setup_HW;
   wdt_enable(WDTO_30MS);
   Port_1 = 1;
-  for(int m = 0; m < 16; m++)
+  for(int m = 0; m < Disp_L*2; m++)
   {  display_binary (Port_1 << m, Port_1 << m, 5);}
-for (int m = 14; m; m--)
+for (int m = 2*(Disp_L-1); m; m--)
 {  display_binary
 (Port_1 << m, Port_1 << m, 5);}
   while(1); }
@@ -53,7 +56,7 @@ int main (void)                             //Example 5
   while (1)
   { PORT_1 = 0b0000000000000001; 
     PORT_2 = 0b1000000000000000;  
-    for(int m = 0; m < 16; m++)
+    for(int m = 0; m < Disp_L*2; m++)
     { display_binary(PORT_1, PORT_2,2);
       PORT_1 = PORT_1 << 1;
       PORT_2 = PORT_2 >> 1;
@@ -68,7 +71,7 @@ int main (void)                             //Example 5
   while (1)
   { PORT_1 = 1;
     PORT_2 = 0x80000000;
-    for(int m = 0; m < 32; m++)
+    for(int m = 0; m < Disp_L*4; m++)
     {  display_binary(PORT_1, PORT_2, 4);
       PORT_1 = PORT_1 << 1;
       PORT_2 = PORT_2 >> 1;
@@ -77,7 +80,7 @@ int main (void)                             //Example 5
 
 
 ************************************************************
-int main (void)                             //Example 8
+int main (void)                             //Example 8 Long Display
   { char digit[] =  "01234567777654321000";
         char letter;
     char counter=0;
@@ -105,7 +108,7 @@ if (counter == 20){direction ^= 1; counter = 0;}
 
 
 ************************************************************
-   int main (void)                          //Example 12
+   int main (void)                          //Example 12    Long Display
   { unsigned int random_num;
   long PORT_1 = 1, PORT_2 = 1;
 
@@ -135,7 +138,7 @@ int main (void)                           //Example 13  Random display
   char segments[8];
   
   setup_HW;
-  for(int m = 0; m < 8; m++)segments[m] = 0;
+  for(int m = 0; m < Disp_L; m++)segments[m] = 0;
     
   PRN_counter = 0;
   PRN = PRN_16bit_GEN (0, &PRN_counter);
@@ -150,7 +153,7 @@ int main (void)                           //Example 13  Random display
    
  
  ************************************************************
- int main (void)                          //Example 14 Random binary
+ int main (void)                          //Example 14 Random binary  Long Display
 { 
   setup_HW;
   wdt_enable(WDTO_30MS);
@@ -163,7 +166,7 @@ int main (void)                           //Example 13  Random display
 
   
  ************************************************************
-int main (void){                        //Example 15  numerical sequences
+int main (void){                        //Example 15  numerical sequences Long Display
 unsigned int Port_1, Port_2;
   char digits[12];
    char Inc = 0; 
