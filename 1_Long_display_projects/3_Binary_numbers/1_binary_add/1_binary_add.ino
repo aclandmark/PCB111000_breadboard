@@ -14,9 +14,12 @@
 #include "Local_subroutines.c"
 #include "display_header.h"
 
+#define NSL 9
+//NSL Number String Length
+
 int main (void)   
 {int Port_1, Port_2, Port_3;
-char num_string[9];
+char num_string[NSL];
 setup_HW;
 
 if (!(watch_dog_reset))
@@ -26,8 +29,8 @@ else String_to_PC_B("\r\nAgain");
 
 clear_resets;
 
-Port_1 = Signed_Int_from_PC_B(num_string);
-Port_2 = Signed_Int_from_PC_B(num_string);
+Port_1 = Signed_Int_from_PC_B(num_string, NSL);
+Port_2 = Signed_Int_from_PC_B(num_string, NSL);
 
 Port_3 = Port_1 + Port_2;
 if (Port_2 < 0) Port_2 *= (-1);
