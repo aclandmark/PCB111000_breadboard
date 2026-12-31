@@ -6,7 +6,7 @@ char wait_for_return_key_B(void);
 
 void display_real_num(char*);
 void invert_num_string(char *);
-
+char hex_digit_B (char);
 
 #define char_present 	UCSR0A & (1 << RXC0)
 
@@ -77,7 +77,12 @@ char decimal_digit_B (char data){											//Returns 1 if data is a character o
 if (((data > '9') || (data < '0')) )return 0;							//Otherwise return zero
 else return 1;}
 
-
+char hex_digit_B (char data){
+switch(data){
+case '0': case '1': case '2': case '3': case '4': case '5': case '6':
+case '7': case '8': case '9': case 'A': case 'B': case 'C': case 'D':
+case 'E': case 'F': return 1; break;
+default: return 0; break;}}
 
 
 /**********************************************************************************************************************************************************************************/
@@ -96,9 +101,38 @@ void Int_to_PC_B (long number)
 
 
 /**********************************************************************************************************************************************************************************/
-long Int_from_PC_B(char digits[]){
+long Signed_Int_from_PC_B(char digits[], int NSL){								//Pass String length as a parameter
 char keypress;
-for(int n = 0; n<=11; n++) digits[n] = 0; 
+long num;
+char sign = '+';
+for(int n = 0; n < NSL; n++) digits[n] = 0; 
+
+do
+{keypress =  waitforkeypress_B();} 
+while ((!(decimal_digit_B(keypress)))                                      //(non_decimal_char(keypress));  //Not -,0,1,2,3,4,5,6,7,8 or 9
+&& (keypress != '-'));
+if (keypress == '-') sign = '-';
+else digits[0] = keypress;
+
+while(1){
+if ((keypress = wait_for_return_key_B())  =='\r')break;
+if (decimal_digit_B (keypress))                                           //012345678or9  :Builds up the number one keypress at a time
+{for(int n = 7; n>=1; n--)
+digits[n] = digits[n-1];                                                //Shifts display left for each keypress
+digits[0] = keypress;}}
+invert_num_string(digits);           
+
+num = atol(digits);
+if (sign == '-') return num * (-1);
+else return num;}
+
+
+
+
+/**********************************************************************************************************************************************************************************/
+long Int_from_PC_B(char digits[], int NSL){										//Pass String length as a parameter
+char keypress;
+for(int n = 0; n < NSL; n++) digits[n] = 0; 
 
 do
 {keypress =  waitforkeypress_B();} 
@@ -125,7 +159,9 @@ unsigned int num;
   
 if ((number < 0) && (radix == 10)){sign = '-'; number *= -1;}
     num = (unsigned)number;  
-   
+  
+if(radix == 16)String_to_PC_B("0x");
+ 
    do  { s[i] = num % radix;// + '0';
 if (s[i] < 10)s[i] += '0'; else s[i] += '7';
    i += 1;  }
@@ -146,6 +182,8 @@ unsigned long num;
   
 if ((number < 0) && (radix == 10)){sign = '-'; number *= -1;}
     num = (unsigned long)number;  
+   
+   if(radix == 16)String_to_PC_B("0x");
    
    do  { s[i] = num % radix;// + '0';
 if (s[i] < 10)s[i] += '0'; else s[i] += '7';
@@ -185,12 +223,12 @@ s[i] = s[j]; s[j] = c;
 
 
 
-void Real_num_from_PC_B(char display_buffer[]){              //Operation is similar to that of Int_KBD_to_display()
-char keypress;
+void Real_num_from_PC_B(char display_buffer[], int NSL){              //Operation is similar to that of Int_KBD_to_display()
+char keypress;												//Pass String length as a parameter
 char cr_keypress;
 
 cr_keypress = 0;                                                //Set to one when carriage return keypress terminates the string
-for(int n = 0; n<=11; n++) display_buffer[n] = 0;              	//Clear the buffer used to the string
+for(int n = 0; n < NSL; n++) display_buffer[n] = 0;              	//Clear the buffer used to the string
 
 while(1){														//Remain in loop until a valid character is received
 keypress = waitforkeypress_B();
@@ -223,3 +261,37 @@ display_buffer[0] = keypress;}                                  //Add new keypre
 else display_buffer[0] |= 0x80;}                				//Integrate decimal point with its parent digit
 
 display_real_num(display_buffer);}}}
+
+
+/*******************************************************************************************************************/
+long Hex_from_KBD(){
+char keypress, sign = '+';
+long number;
+
+do
+{keypress =  waitforkeypress_B();} 
+while ((!(hex_digit_B(keypress))) && (keypress != '-'));
+
+//Char_to_PC_B(keypress);
+
+if(keypress == '-') {sign = '-'; number = 0;}
+else {keypress -= '0';
+if (keypress > 9)keypress -= 7;
+number =  keypress;}
+
+while(1){
+if ((keypress = wait_for_return_key_B())  =='\r')break;
+if (hex_digit_B (keypress))	
+{keypress -= '0';
+if (keypress > 9)keypress -= 7;
+number = number * 0x10 + keypress;}}
+
+if(sign == '-')number*= -1;					
+return number;}
+
+
+
+
+
+
+/***********************************************************************************************************************************************************************************/
