@@ -7,9 +7,12 @@
 #include "Local_subroutines.c"
 #include "display_header.h"
 
+#define NSL 9
+//NSL is Num String Length
+
 int main (void)         
 {int Port_1, Port_2, Port_3, Port_4;
-char num_string[9];
+char num_string[NSL];
 char op;
 setup_HW;
 
