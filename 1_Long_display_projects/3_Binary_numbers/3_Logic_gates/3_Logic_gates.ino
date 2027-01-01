@@ -17,49 +17,64 @@
 
 int main (void)   
 {unsigned char Port_1, Port_2, Port_3;
+char comp;
+char BWop;                                                                   //bit wise operation and complement (i.e. swap ones and zeros)
 
 setup_HW;
 
-String_to_PC_B("\r\nKey in two positive digits to be added");
+if(watch_dog_reset==0)
+{
+String_to_PC_B("\r\n    Examining the operation of the\r\n\
+    OR, XOR, NAND functions and their complements. (AK to continue)\r\n");
+    waitforkeypress_B();
+    
+    String_to_PC_B("\r\n   Select OP ('x' to change it):\
+\r\n  |   for   OR\
+\r\n  ^   for   XOR\
+\r\n  &   for   AND\
+\r\n  ~|    for   NOR\
+\r\n  ~^    for   NXOR\
+\r\n  ~&    for   NAND\
+\r\n\r\n");  }                                                    //Arduino compiler does not see this bracket
 
-Port_1 = waitforkeypress_B() - '0';
-Port_2 = waitforkeypress_B() - '0';
+else    
+String_to_PC_B("Again\r\n");   
 
-while(1){
+clear_resets;
 
-Port_3 = Logic_Add(Port_1, Port_2);
+BWop = waitforkeypress_B(); 
+if (BWop == '~') 
+{Char_to_PC_B('N');comp = 1; BWop = waitforkeypress_B();}else comp = 0;                    //detect complement operator
+if ((BWop != '|') && (BWop != '^') && (BWop != '&'))
+SW_reset;                                                                    //reset if duff char was sent 
 
+switch(BWop){
+  case '|': String_to_PC_B("OR\t"); break;
+  case '^': String_to_PC_B("XOR\t"); break;
+  case '&': String_to_PC_B("AND\t"); break;}
+
+do{
+Port_1 = PRN_8bit_GEN();
+Port_2 = PRN_8bit_GEN();                          //Second random number
+Port_3 =  Op(Port_1 , Port_2, comp, BWop);                         //Process the numbers
 while(!(isCharavailable_B(1)))
-display_horizontal (Port_1, Port_2,Port_3, 50); 
-Port_2 = waitforkeypress_B() - '0';
-Port_1 = Port_3;}
+display_horizontal (Port_1, Port_2, Port_3, 50);}
+while (waitforkeypress_B() !='x');                                      //Press 'x' to escape    
 
-  SW_reset;}
+ SW_reset;}
+
+
 
 /************************************************************************************/
-  unsigned char Logic_Add(char Num_1, char Num_2){
-unsigned char Result = 0;
-char Carry = 0;
-char A, B;
-
-for (int m = 0; m <= 7; m++){
-if (Num_1 & (1 << m)) A=1; else A=0;
-if (Num_2 & (1 << m)) B=1; else B=0;
-
-if (bit_sum (A, B, Carry))
-Result |= (1 << m);
-Carry = Carry_out(A, B, Carry);}
-
-return Result;}
+ unsigned char Op(unsigned char A, unsigned char B, char comp, char BWOp)
+{char result=0;
+switch (BWOp){
+case '|': result = A | B; break;
+case '^': result = A ^ B; break;
+case '&': result = A & B; break;}
+if (comp == 1) result = ~result;
+return result;}
 
 
 
-/*************************************************************************************/
-char bit_sum (char A, char B, char Carry_in)
-{return (A^B)^Carry_in;}
-
-char Carry_out (char A, char B, char Carry_in)
-{if (Carry_in)return (A|B);
-else return (A&B);}
-
-/*******************************************************************************************/  
+/************************************************************************************/
